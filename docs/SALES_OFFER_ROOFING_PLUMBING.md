@@ -1,6 +1,16 @@
 # The $1,000 "Fast-Quote & Zero-Missed-Leads" System
 **Offer & Outreach Kit for US Roofing & Plumbing Contractors (MoonaStack)**
 
+## Digital Offer Vouchers (Ready to Attach in DMs & Emails)
+
+### Roofing Edition
+![Roofing Contractor Digital Offer Voucher](assets/voucher-roofing-offer.jpg)
+
+### Plumbing Edition
+![Plumbing Contractor Digital Offer Voucher](assets/voucher-plumbing-offer.jpg)
+
+---
+
 > **Core Positioning:** Do **not** sell "a website" or "AI software." Sell **speed-to-lead and recovered revenue**: helping busy contractors capture every quote request, reply in under 60 seconds while they are on a job site, and never lose a $3,000–$15,000 job because they forgot to follow up.
 
 ---
