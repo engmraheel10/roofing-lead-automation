@@ -1,0 +1,28 @@
+[project]
+name = "roofing-lead-automation"
+version = "0.1.0"
+description = "Lightweight lead capture, instant contractor notification, Google Sheets sync, and 48h follow-up engine for US roofing contractors."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2.3",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "httpx>=0.27.2",
+    "jinja2>=3.1.4",
+    "python-multipart>=0.0.12",
+    "apscheduler>=3.10.4",
+    "gspread>=6.1.4",
+    "google-auth>=2.35.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,127 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: roofing-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-roofing_leads}
+      POSTGRES_USER: ${POSTGRES_USER:-roofing}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-roofing_secret}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5445}:5432"
+    volumes:
+      - roofing_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-roofing} -d ${POSTGRES_DB:-roofing_leads}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: ./backend
+    container_name: roofing-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-roofing}:${POSTGRES_PASSWORD:-roofing_secret}@postgres:5432/${POSTGRES_DB:-roofing_leads}
+      SECRET_KEY: ${SECRET_KEY:-lonestar-demo-hmac-secret-change-in-prod}
+      PUBLIC_API_BASE_URL: ${PUBLIC_API_BASE_URL:-http://localhost:8200}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3200,http://127.0.0.1:3200,http://localhost:8280,http://127.0.0.1:8280,http://localhost:8200}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_FROM_NUMBER: ${TWILIO_FROM_NUMBER:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-alerts@lonestarroofing-demo.example}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${GOOGLE_SERVICE_ACCOUNT_JSON:-}
+      GOOGLE_SHEET_ID: ${GOOGLE_SHEET_ID:-}
+      DATA_DIR: /app/data
+      ENABLE_SCHEDULER: "true"
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8200}:8200"
+    volumes:
+      - roofing_backend_data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8200/health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    build:
+      context: ./web
+    container_name: roofing-web
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3200}:3200"
+
+  wp-db:
+    image: mariadb:11
+    container_name: roofing-wp-db
+    environment:
+      MYSQL_DATABASE: ${WP_DB_NAME:-wordpress}
+      MYSQL_USER: ${WP_DB_USER:-wpuser}
+      MYSQL_PASSWORD: ${WP_DB_PASSWORD:-wppassword}
+      MYSQL_ROOT_PASSWORD: ${WP_DB_ROOT_PASSWORD:-wprootpassword}
+    volumes:
+      - roofing_wp_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -u${WP_DB_USER:-wpuser} -p${WP_DB_PASSWORD:-wppassword}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  wordpress:
+    image: wordpress:6.7-apache
+    container_name: roofing-wordpress
+    depends_on:
+      wp-db:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: wp-db:3306
+      WORDPRESS_DB_USER: ${WP_DB_USER:-wpuser}
+      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD:-wppassword}
+      WORDPRESS_DB_NAME: ${WP_DB_NAME:-wordpress}
+    ports:
+      - "127.0.0.1:${WP_PORT:-8280}:80"
+    volumes:
+      - roofing_wp_html:/var/www/html
+      - ./wordpress/themes/lonestar-roofing:/var/www/html/wp-content/themes/lonestar-roofing
+      - ./wordpress/plugins/roofing-lead-automation:/var/www/html/wp-content/plugins/roofing-lead-automation
+
+  wp-cli:
+    image: wordpress:cli
+    container_name: roofing-wp-cli
+    user: "33:33"
+    profiles: ["provision"]
+    depends_on:
+      wordpress:
+        condition: service_started
+      wp-db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: wp-db:3306
+      WORDPRESS_DB_USER: ${WP_DB_USER:-wpuser}
+      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD:-wppassword}
+      WORDPRESS_DB_NAME: ${WP_DB_NAME:-wordpress}
+      WP_SITE_URL: ${WP_SITE_URL:-http://localhost:8280}
+      WP_SITE_TITLE: ${WP_SITE_TITLE:-Lone Star Roofing}
+      WP_ADMIN_USER: ${WP_ADMIN_USER:-admin}
+      WP_ADMIN_PASS: ${WP_ADMIN_PASS:-RoofingDemo2026!}
+      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:-admin@lonestarroofing-demo.example}
+    volumes:
+      - roofing_wp_html:/var/www/html
+      - ./wordpress/themes/lonestar-roofing:/var/www/html/wp-content/themes/lonestar-roofing
+      - ./wordpress/plugins/roofing-lead-automation:/var/www/html/wp-content/plugins/roofing-lead-automation
+      - ./wordpress/scripts/provision-wp.sh:/usr/local/bin/provision-wp.sh:ro
+    entrypoint: ["bash", "/usr/local/bin/provision-wp.sh"]
+
+volumes:
+  roofing_pgdata:
+  roofing_backend_data:
+  roofing_wp_db:
+  roofing_wp_html:

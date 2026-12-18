@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+*.pem
+*.key
+*service-account*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local runtime & packaged artifacts
+backend/data/
+dist/
+*.wpress
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

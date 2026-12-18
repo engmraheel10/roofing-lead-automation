@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Pitch Demo Inspector — Lone Star Roofing Automation</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120;
+      color: #e2e8f0;
+    }
+    header {
+      background: #111827;
+      border-bottom: 1px solid #1f2937;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .title h1 { margin: 0; font-size: 19px; color: #f8fafc; }
+    .title p { margin: 4px 0 0; font-size: 13px; color: #94a3b8; }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .links a, .btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .links a.primary { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .pills { display: flex; gap: 8px; padding: 12px 24px; background: #0f172a; border-bottom: 1px solid #1e293b; flex-wrap: wrap; font-size: 12px; }
+    .pill { padding: 4px 10px; border-radius: 999px; background: #1e293b; color: #cbd5e1; }
+    .pill.live { background: #064e3b; color: #6ee7b7; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 20px 24px 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .panel {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 15px; color: #f8fafc; display: flex; justify-content: space-between; align-items: center; }
+    .msg {
+      background: #1e293b;
+      border-left: 3px solid #38bdf8;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .msg.contractor { border-left-color: #f59e0b; }
+    .msg.skipped { border-left-color: #64748b; opacity: 0.8; }
+    .msg-meta { font-size: 11px; color: #94a3b8; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .status-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .status-New { background: #fef3c7; color: #92400e; }
+    .status-Quoted { background: #dbeafe; color: #1e40af; }
+    .status-Won { background: #d1fae5; color: #065f46; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #1f2937; vertical-align: top; }
+    th { color: #94a3b8; font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .mini-btn.amber { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .mini-btn.green { background: #10b981; color: #022c22; border-color: #10b981; }
+    .mini-btn.blue { background: #38bdf8; color: #082f49; border-color: #38bdf8; }
+    .empty { color: #64748b; font-size: 13px; padding: 12px 0; }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>Live Pitch Demo Inspector (Not a Client Dashboard)</h1>
+      <p>Use this screen during a 60-second sales demo to show what hits the contractor's phone, homeowner's phone, and Google Sheet.</p>
+    </div>
+    <div class="links">
+      <a class="primary" href="http://localhost:3200" target="_blank">Open Standalone Site (:3200)</a>
+      <a href="http://localhost:8280" target="_blank">Open WordPress Site (:8280)</a>
+      <button class="btn" onclick="loadState()">Refresh Now</button>
+    </div>
+  </header>
+
+  <div class="pills">
+    <span class="pill {{ 'live' if twilio_live else '' }}">Twilio SMS: {{ 'LIVE' if twilio_live else 'Sandbox Preview' }}</span>
+    <span class="pill {{ 'live' if resend_live else '' }}">Email (Resend): {{ 'LIVE' if resend_live else 'Sandbox Preview' }}</span>
+    <span class="pill {{ 'live' if sheets_live else '' }}">Google Sheets: {{ 'LIVE API' if sheets_live else 'Local CSV Mirror' }}</span>
+    <span class="pill">Source of Truth: PostgreSQL</span>
+  </div>
+
+  <div class="container">
+    <div class="panel" style="margin-bottom: 20px;">
+      <h2>
+        <span>Google Sheet Mirror (PostgreSQL Source of Truth)</span>
+        <span style="font-size:12px;color:#94a3b8;font-weight:400;">Click "Mark Quoted" to simulate the contractor tapping the SMS link</span>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Homeowner</th>
+              <th>Job & ZIP</th>
+              <th>Source</th>
+              <th>SMS Consent</th>
+              <th>Status</th>
+              <th>Contractor 1-Click & Demo Controls</th>
+            </tr>
+          </thead>
+          <tbody id="leads-tbody">
+            <tr><td colspan="6" class="empty">Loading leads...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Contractor Phone & Inbox (Instant Alerts + 48h Reminders)</h2>
+        <div id="contractor-feed" class="empty">Submit a quote request on :3200 or :8280 to see instant alerts here.</div>
+      </div>
+
+      <div class="panel">
+        <h2>Homeowner Phone & Inbox (TCPA Consent-Gated)</h2>
+        <div id="customer-feed" class="empty">Customer confirmations & STOP opt-outs appear here.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || '';
+      return div.innerHTML;
+    }
+
+    async function triggerFollowup(leadId) {
+      const res = await fetch(`/api/v1/demo/trigger-followup/${leadId}`, { method: 'POST' });
+      const data = await res.json();
+      alert(data.triggered ? data.message : data.reason);
+      loadState();
+    }
+
+    async function simulateStop(phone) {
+      const form = new URLSearchParams();
+      form.append('From', phone);
+      form.append('Body', 'STOP');
+      const res = await fetch('/api/v1/webhooks/twilio/inbound', { method: 'POST', body: form });
+      const text = await res.text();
+      alert(`Inbound STOP handled for ${phone}:\n${text}`);
+      loadState();
+    }
+
+    async function loadState() {
+      const res = await fetch('/api/v1/demo/state');
+      const data = await res.json();
+
+      const tbody = document.getElementById('leads-tbody');
+      if (!data.leads.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">No leads yet. Submit the form on http://localhost:3200 or http://localhost:8280!</td></tr>';
+      } else {
+        tbody.innerHTML = data.leads.map(l => `
+          <tr>
+            <td>
+              <strong>${escapeHtml(l.full_name)}</strong><br/>
+              <span style="color:#94a3b8;font-size:12px;">${escapeHtml(l.phone)} ${l.email ? '· ' + escapeHtml(l.email) : ''}</span>
+            </td>
+            <td>${escapeHtml(l.job_type)}<br/><span style="color:#94a3b8;font-size:12px;">ZIP ${escapeHtml(l.zip_code)}</span></td>
+            <td>${escapeHtml(l.source)}</td>
+            <td>${l.sms_transactional_consent ? '✅ Transactional' : '⛔ No SMS'}</td>
+            <td><span class="status-tag status-${escapeHtml(l.status)}">${escapeHtml(l.status)}</span></td>
+            <td>
+              <div class="actions">
+                <a class="mini-btn blue" href="${l.quick_quoted_url}" target="_blank">1-Click: Mark Quoted</a>
+                <a class="mini-btn green" href="${l.quick_won_url}" target="_blank">1-Click: Won</a>
+                <button class="mini-btn amber" onclick="triggerFollowup('${l.id}')">Fast-Forward 48h Reminder</button>
+                <button class="mini-btn" onclick="simulateStop('${l.phone}')">Test STOP Opt-Out</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const contractorMsgs = data.notifications.filter(n => n.recipient_role === 'contractor');
+      const customerMsgs = data.notifications.filter(n => n.recipient_role === 'customer');
+
+      document.getElementById('contractor-feed').innerHTML = contractorMsgs.length
+        ? contractorMsgs.map(n => `
+            <div class="msg contractor">
+              <div class="msg-meta">
+                <span><strong>${escapeHtml(n.channel.toUpperCase())}</strong> · ${escapeHtml(n.event_type)} → ${escapeHtml(n.destination)}</span>
+                <span>${escapeHtml(n.status)} (${escapeHtml(n.provider)})</span>
+              </div>
+              ${n.subject ? `<div style="font-weight:700;margin-bottom:4px;">${escapeHtml(n.subject)}</div>` : ''}
+              <div style="white-space:pre-wrap;">${escapeHtml(n.body)}</div>
+            </div>
+          `).join('')
+        : '<div class="empty">No contractor alerts yet.</div>';
+
+      document.getElementById('customer-feed').innerHTML = customerMsgs.length
+        ? customerMsgs.map(n => `
+            <div class="msg ${n.status.startsWith('skipped') ? 'skipped' : ''}">
+              <div class="msg-meta">
+                <span><strong>${escapeHtml(n.channel.toUpperCase())}</strong> · ${escapeHtml(n.event_type)} → ${escapeHtml(n.destination)}</span>
+                <span>${escapeHtml(n.status)} (${escapeHtml(n.provider)})</span>
+              </div>
+              ${n.subject ? `<div style="font-weight:700;margin-bottom:4px;">${escapeHtml(n.subject)}</div>` : ''}
+              <div style="white-space:pre-wrap;">${escapeHtml(n.body)}</div>
+            </div>
+          `).join('')
+        : '<div class="empty">No customer messages yet.</div>';
+    }
+
+    loadState();
+    setInterval(loadState, 4000);
+  </script>
+</body>
+</html>

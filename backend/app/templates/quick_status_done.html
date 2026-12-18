@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lead Updated — {{ tenant.business_name }}</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    .badge {
+      display: inline-block;
+      background: #10b981;
+      color: #022c22;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { color: #cbd5e1; font-size: 15px; line-height: 1.5; }
+    .meta {
+      margin: 18px 0;
+      padding: 14px;
+      background: #0f172a;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+    .meta div { margin: 6px 0; }
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 18px;
+      background: #f59e0b;
+      color: #0f172a;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Status Updated to {{ lead.status }}</div>
+    <h1>Got it — no login required.</h1>
+    <p>
+      <strong>{{ lead.full_name }}</strong>'s lead is now marked <strong>{{ lead.status }}</strong>
+      in PostgreSQL and synced to your Google Sheet.
+      {% if lead.status != 'New' %}
+      Automatic 48-hour reminders for this lead have been stopped.
+      {% endif %}
+    </p>
+    <div class="meta">
+      <div><strong>Job:</strong> {{ lead.job_type }}</div>
+      <div><strong>Phone:</strong> <a href="tel:{{ lead.phone }}" style="color:#38bdf8;">{{ lead.phone }}</a></div>
+      <div><strong>ZIP:</strong> {{ lead.zip_code }}</div>
+      <div><strong>Sheet Sync:</strong> {{ lead.sheets_sync_status }}</div>
+    </div>
+    <a class="btn" href="{{ demo_url }}">Open Live Demo Inspector</a>
+  </div>
+</body>
+</html>

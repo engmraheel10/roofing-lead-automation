@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lone Star Roofing — Fast Roof Inspections & Replacement Quotes</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate: #334155;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --green: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.55;
+    }
+    .demo-bar {
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 13px;
+      padding: 8px 16px;
+      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+    .demo-bar a {
+      color: #fbbf24;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-icon {
+      background: var(--amber);
+      color: var(--navy);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+    .call-btn {
+      background: var(--navy);
+      color: var(--white);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: var(--white);
+      padding: 48px 20px 64px;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+    }
+    .hero p.lead {
+      color: #cbd5e1;
+      font-size: 17px;
+      margin: 0 0 24px;
+    }
+    .trust-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: grid;
+      gap: 10px;
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+    .card {
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    .card h2 { margin: 0 0 4px; font-size: 22px; }
+    .card p.sub { margin: 0 0 18px; font-size: 14px; color: var(--slate); }
+    .form-grid { display: grid; gap: 12px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--navy);
+    }
+    input[type="text"], input[type="tel"], input[type="email"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .consent-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--slate);
+      display: grid;
+      gap: 10px;
+    }
+    .consent-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .consent-item input { margin-top: 3px; flex-shrink: 0; }
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--amber);
+      color: var(--navy);
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .submit-btn:hover { background: var(--amber-dark); }
+    .submit-btn:disabled { opacity: 0.65; cursor: wait; }
+    .alert {
+      display: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    .alert.success { display: block; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+    .alert.error { display: block; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+    .section h2 { text-align: center; font-size: 28px; margin: 0 0 10px; }
+    .section p.section-sub { text-align: center; color: var(--slate); margin: 0 0 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .service-card, .review-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .service-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .service-card p { margin: 0; color: var(--slate); font-size: 14px; }
+    .sample-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    footer {
+      background: var(--navy);
+      color: #94a3b8;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 13px;
+    }
+    footer a { color: #fbbf24; text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demo-bar">
+    <span><strong>Interactive Contractor Demo (Standalone Local Build)</strong> — Submit a test quote below, then watch instant SMS/Email alerts &amp; Google Sheet sync:</span>
+    <a href="http://localhost:8200/demo" target="_blank">Open Live Notification &amp; Sheet Inspector →</a>
+    <a href="http://localhost:8280" target="_blank">View WordPress Version →</a>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-icon">LS</span>
+        <span>Lone Star Roofing</span>
+      </div>
+      <a class="call-btn" href="tel:+15125550199">Call (512) 555-0199</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Austin &amp; Dallas, TX · Licensed &amp; Insured</span>
+        <h1>Fast, Honest Roof Estimates — Without Waiting Days for a Callback.</h1>
+        <p class="lead">
+          Whether you have storm damage, an active leak, or an aging shingle roof, our local estimator
+          reviews your request immediately and follows up fast.
+        </p>
+        <ul class="trust-list">
+          <li>✓ Instant request confirmation &amp; direct estimator alert</li>
+          <li>✓ Free 21-point photo roof inspection &amp; written quote</li>
+          <li>✓ Shingle, metal, flat roof &amp; hail storm insurance help</li>
+          <li>✓ Serving Austin, Round Rock, Plano, &amp; Dallas ZIP codes</li>
+        </ul>
+      </div>
+
+      <div class="card" id="quote-form-card">
+        <h2>Request Your Free Roof Quote</h2>
+        <p class="sub">Takes 45 seconds. No spam, no obligation.</p>
+
+        <form id="quote-form" class="form-grid" novalidate>
+          <div>
+            <label class="field-label" for="full_name">Full Name *</label>
+            <input id="full_name" name="full_name" type="text" placeholder="John Smith" required />
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="phone">Phone Number *</label>
+              <input id="phone" name="phone" type="tel" placeholder="(512) 555-0142" required />
+            </div>
+            <div>
+              <label class="field-label" for="zip_code">ZIP Code *</label>
+              <input id="zip_code" name="zip_code" type="text" placeholder="75201" maxlength="10" required />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="job_type">Service Needed *</label>
+              <select id="job_type" name="job_type" required>
+                <option value="Roof Replacement">Roof Replacement</option>
+                <option value="Storm / Hail Damage Repair">Storm / Hail Damage Repair</option>
+                <option value="Leak Repair">Leak Repair</option>
+                <option value="Free Roof Inspection">Free Roof Inspection</option>
+                <option value="Commercial Roofing">Commercial Roofing</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="email">Email (Optional)</label>
+              <input id="email" name="email" type="email" placeholder="john@example.com" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="details">Job Details (Optional)</label>
+            <textarea id="details" name="details" placeholder="Tell us your roof age, leak location, or preferred callback time..."></textarea>
+          </div>
+
+          <div class="consent-box">
+            <label class="consent-item">
+              <input type="checkbox" id="sms_transactional_consent" name="sms_transactional_consent" />
+              <span>
+                <strong>SMS Quote &amp; Appointment Updates (Optional):</strong> I agree to receive transactional text messages from
+                <strong>Lone Star Roofing</strong> regarding my quote request and inspection scheduling. Msg frequency varies (typically 1–3 msgs/request).
+                Msg &amp; data rates may apply. Reply <strong>STOP</strong> to opt out, <strong>HELP</strong> for help.
+              </span>
+            </label>
+
+            <label class="consent-item">
+              <input type="checkbox" id="sms_marketing_consent" name="sms_marketing_consent" />
+              <span>
+                <strong>Seasonal Offers (Optional):</strong> I also agree to receive occasional promotional roof-care offers by SMS.
+                Consent is not a condition of service. Reply <strong>STOP</strong> anytime.
+              </span>
+            </label>
+
+            <div>
+              By submitting, you agree to our <a href="privacy.html" target="_blank">Privacy Policy</a> and
+              <a href="terms.html" target="_blank">Terms of Service</a>.
+            </div>
+          </div>
+
+          <button class="submit-btn" type="submit" id="submit-btn">Get My Fast Roof Estimate</button>
+          <div id="form-alert" class="alert" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Roofing Services We Handle</h2>
+    <p class="section-sub">Straightforward work, clear pricing, and fast response from local crews.</p>
+    <div class="grid-3">
+      <div class="service-card">
+        <h3>Full Roof Replacement</h3>
+        <p>Architectural asphalt shingles, standing-seam metal, and complete tear-off with clean magnet sweep.</p>
+      </div>
+      <div class="service-card">
+        <h3>Storm &amp; Hail Repair</h3>
+        <p>Rapid emergency tarping, photo documentation for your adjuster, and code-compliant restoration.</p>
+      </div>
+      <div class="service-card">
+        <h3>Active Leak Diagnostics</h3>
+        <p>Flashing, chimney, valley, and pipe-boot repairs pinpointed quickly before drywall damage spreads.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <h2>Illustrative Customer Feedback</h2>
+    <p class="section-sub">Fictional demo placeholders — replaced with your verified Google reviews at launch.</p>
+    <div class="grid-3">
+      <div class="review-card">
+        <span class="sample-tag">Sample Demo Review (Illustrative)</span>
+        <p>"Submitted the quote form after a hailstorm and got a call back in 15 minutes. Cleanest job site we've seen."</p>
+        <strong>— Sample Homeowner, Austin TX</strong>
+      </div>
+      <div class="review-card">
+        <span class="sample-tag">Sample Demo Review (Illustrative)</span>
+        <p>"Clear written estimate, showed up on time, and fixed our valley leak the very next morning."</p>
+        <strong>— Sample Homeowner, Dallas TX</strong>
+      </div>
+      <div class="review-card">
+        <span class="sample-tag">Sample Demo Review (Illustrative)</span>
+        <p>"No pushy sales pitch—just honest photos of our roof and a fair replacement price."</p>
+        <strong>— Sample Homeowner, Round Rock TX</strong>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>Lone Star Roofing</strong> (Fictional Demo Company) · Austin &amp; Dallas, TX · (512) 555-0199</div>
+    <div style="margin-top:8px;">
+      <a href="privacy.html">Privacy Policy</a> ·
+      <a href="terms.html">Terms of Service</a> ·
+      <a href="http://localhost:8200/demo" target="_blank">Live Automation Inspector</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
